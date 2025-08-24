@@ -1,0 +1,13 @@
+{
+    "compilerOptions": {
+        "outDir": "dist",
+        "target": "esnext",
+        "noEmitOnError": true,
+        "strict": true,
+        "experimentalDecorators": true
+    },
+
+    "files": [
+        "src/app.ts"
+    ]
+}

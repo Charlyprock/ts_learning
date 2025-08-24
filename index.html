@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="src/output.css">
+    <title>My Product</title>
+</head>
+<body class="flex justify-center items-center h-screen w-screen">
+    <div class="w-[50%] max-h-[90%] flex flex-col">
+
+        <header class="text-3xl font-bold p-4 text-center">
+            Mes Produits
+        </header>
+
+        <div class="border border-(--base-color-2) bg-(--base-color-0) rounded-(--size-box) p-2 my-3 flex justify-between items-center">
+            <!-- nombre de produit selectionner -->
+            <div>
+                <p class="text-xs">Produits séléctionner</p>
+                <p>0</p>
+            </div>
+
+            <!-- total -->
+            <div>
+                <p class="text-xs">TTC</p>
+                <p>0</p>
+            </div>
+
+            <!-- prix de la tva -->
+            <div>
+                <input type="number" placeholder="TVA" value="19.25" class="p-1 pl-3 border border-(--base-color-2) rounded-(--size-box) outline-offset-2 focus:outline-2 outline-(--neutral-color)">
+            </div>
+        </div>
+
+        <div class="border border-(--base-color-2) bg-(--base-color-0) rounded-(--size-box) p-2 overflow-y-hidden flex flex-col">
+
+            <h1 class="text-center font-semibold text-lg my-4">Tous les Produits et Services</h1>
+
+            <div class="overflow-y-auto">
+                <div class="flex justify-between items-center border-b p-2 border-(--base-color-2)">
+
+                    <div class="flex items-center gap-3">
+                        <div class="pr-2 border-r border-(--base-color-2) flex items-center">
+                            <input type="checkbox" placeholder="quatité" value="0" class="size-5 border-r border-(--base-color-2)">
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <p class="border-r border-(--base-color-2) pr-3">150 <span>FCFA</span></p>
+                            <p>De la purer d'avocat</p>
+                        </div>
+                    </div>
+
+                    <!-- la quatité -->
+                    <div>
+                        <input type="number" placeholder="quatité" value="0" disabled class="p-1 pl-3 w-16 disabled:opacity-20 bg-(--neutral-color)/50 text-center border border-(--base-color-2) rounded-(--size-box) outline-offset-2 focus:outline-2 outline-(--neutral-color)">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+<script src="dist/app.js"></script>
+</html>

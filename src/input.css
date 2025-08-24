@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --size-box: 1rem;
+  --base-color-0: oklch(100% 0.00011 271.152);
+  --base-color-1: oklch(92.8% 0.006 264.531);
+  --base-color-2: oklch(87.2% 0.01 258.338);
+  --primary-color: oklch(62.3% 0.214 259.815);
+  --primary-content: oklch(18.047% 0.05954 255.061);
+  --secondary-color: oklch(72.3% 0.219 149.579);
+  --neutral-color: oklch(13% 0.028 261.692);
+  --error-color: ;
+  --success-color: ;
+  --warning-color: ;
+}
+
+body{
+    background-color: var(--base-color-1);
+}
