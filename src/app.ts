@@ -1,123 +1,54 @@
-/*
-const incremental = <HTMLButtonElement | null>document.querySelector('button')
-let i: number = 0
-
-function handleIncrement(e: MouseEvent): void {
-    const span = document.querySelector('span') as HTMLSpanElement | null
-
-    if (span) {
-        span.innerText = (++i).toString()
-    }
-}
-
-incremental?.addEventListener('click', handleIncrement)
-
-
-function log(msg: string | number){
-    if(typeof msg === "string"){
-        console.log(msg)
-    } else {
-        console.log(msg.toString())
-    }
-}
-
-function returnType(a: any): a is Date {
-    return a !instanceof Date
-}
-
-function example(a: string | Date) {
-    if (returnType(a)) {
-        console.log(a)
-    }
-}
-*/
-
-// function testDecorator(){
-//     return function(target: Rectangle, key: keyof Rectangle){
-//         let val = target[key] as any
-//         console.log(typeof val)
-
-//         const setter = (newV: unknown) => {
-//             console.log("yes")
-//             if (typeof val == 'number' && val > 0) {
-//                 val = newV
-//                 return
-//             } else {
-//                 throw new Error(`La valeur de ${key} doit étre supérieur a 0`);
-//             } 
-//         }
-
-//         const getter = () => console.log("getter"); val
-
-//         Object.defineProperty(target, key, {
-//             set: setter,
-//             get: getter
-//         })
-//     }
-// }
-
-// class Rectangle {
-
-//     @testDecorator()
-//     L: number = 0
-
-//     @testDecorator()
-//     l: number = 3
-
-//     calculAir(): number {
-//         return this.L * this.l
-//     }
-
-//     cl(){
-//         console.log()
-//     }
-// }
-
-// const rect = new Rectangle()
-// rect.L = 5; rect.l = 8
-// console.log(rect.L, rect.l)
-
-// function CustomElementD(name: string){
-//     return function(construtor: typeof HTMLElement){
-//         customElements.define(name, construtor)
-//     }
-// }
-
-// @CustomElementD('demo-hello')
-// class Demo extends HTMLElement {
-//     connectedCallback(){
-//         this.innerHTML = 'Hello World'
-//     }
-// }
-
-interface User {
+interface Product{
+    id: number
     name: string
-    email: string
-    age: number
+    price: number
 }
-function showInformation(user: User){
-    console.log(`je m'appelle ${user.name} et j'ai ${user.age}`)
-}
-let user: User = {name: 'charly', email: 'kouasseu@gmail.com', age: 50}
-// showInformation(user)
 
-function showStatus(status: string | boolean){
-    if (typeof status == 'string') {
-        console.log("ton status est ", status)
-    } else {
-        console.log("ton status est", status ? 'actif' : 'echec')
+interface LineProduct{
+    line: Product
+    quantity: number
+}
+
+const data: Product[] = [
+    {id: 1, name: 'Téléphone portable', price: 45000},
+    {id: 2, name: 'Vértement(veste)', price: 1000},
+    {id: 3, name: 'Chessure yomie', price: 13000},
+    {id: 4, name: 'Meuble(lit, étagére)', price: 70000},
+    {id: 5, name: 'Vante Assecoire', price: 5000},
+    {id: 6, name: 'Polet du village', price: 8000},
+    {id: 7, name: 'Voiture', price: 2900000},
+    {id: 8, name: 'Vente de pot de vin', price: 12000},
+    {id: 9, name: 'Matélat', price: 20000},
+    {id: 10, name: 'Les sots', price: 800},
+    {id: 11, name: 'Frigots', price: 90000},
+    {id: 12, name: 'Plaque à gaz', price: 15000},
+    {id: 13, name: 'Vente des télévisions', price: 100000},
+    {id: 14, name: 'Vente des valises', price: 50000},
+    {id: 15, name: 'caleçon', price: 1500}
+];
+
+function load_product(product: Product, model: HTMLDivElement): HTMLDivElement{
+    const copie = model.cloneNode(true) as HTMLDivElement
+    copie.removeAttribute('hidden')
+    copie.setAttribute('id', product.id.toString())
+    copie.setAttribute('id-product', product.id.toString())
+
+    const tagName = copie.querySelector('#name')
+    const tagPrice = copie.querySelector('#price')
+
+    if (tagName && tagPrice) {
+        tagName.textContent = product.name
+        tagPrice.textContent = product.price.toString()
     }
+    return copie
 }
-// showStatus(false)
-// showStatus('actif')
 
-function showNumberPositive(tab: number[]){
-    return tab.filter(val => val > 0)
-}
-// console.log(showNumberPositive([1, 5, 0, -4, -9, 8, -3]))
+((data: Product[]) => {
+    const productCard = document.getElementById('product-card') as HTMLDivElement
+    const lineProduct = document.getElementById('product-line') as HTMLDivElement
 
-function inverceTableau<T>(tab: T[]){
-    return tab.reverse()
-}
-console.log(inverceTableau([1, 2, 3, 4, 5]))
-console.log(inverceTableau(['1', '2', '3', '4', '5']))
+    data.forEach(element => {
+        const producElement = load_product(element, lineProduct)
+        productCard.appendChild(producElement)
+    });
+})(data)
