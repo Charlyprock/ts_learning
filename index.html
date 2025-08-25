@@ -17,18 +17,18 @@
             <!-- nombre de produit selectionner -->
             <div>
                 <p class="text-xs">Produits séléctionner</p>
-                <p>0</p>
+                <p id="total-product">0</p>
             </div>
 
             <!-- total -->
             <div>
                 <p class="text-xs">TTC</p>
-                <p>0</p>
+                <p id="ttc">0</p>
             </div>
 
             <!-- prix de la tva -->
             <div>
-                <input type="number" placeholder="TVA" value="19.25" class="p-1 pl-3 border border-(--base-color-2) rounded-(--size-box) outline-offset-2 focus:outline-2 outline-(--neutral-color)">
+                <input type="number" id="tva" placeholder="TVA" value="19.25" class="p-1 pl-3 border border-(--base-color-2) rounded-(--size-box) outline-offset-2 focus:outline-2 outline-(--neutral-color)">
             </div>
         </div>
 
@@ -42,7 +42,7 @@
 
                     <div class="flex items-center gap-3">
                         <div class="pr-2 border-r border-(--base-color-2) flex items-center">
-                            <input type="checkbox" id="input-choice" placeholder="quatité" value="0" class="size-5 border-r border-(--base-color-2)">
+                            <input type="checkbox" placeholder="quatité" value="0" class="input-choice size-5 border-r border-(--base-color-2)">
                         </div>
 
                         <div class="flex items-center gap-3">
@@ -53,7 +53,7 @@
 
                     <!-- la quatité -->
                     <div>
-                        <input type="number" id="input-quantity" placeholder="quatité" value="0" disabled class="p-1 pl-3 w-16 disabled:opacity-20 bg-(--neutral-color)/50 text-center border border-(--base-color-2) rounded-(--size-box) outline-offset-2 focus:outline-2 outline-(--neutral-color)">
+                        <input type="number" placeholder="quatité" value="0" disabled class="input-quantity p-1 pl-3 w-16 disabled:opacity-20 disabled:bg-(--neutral-color)/50 text-center border border-(--base-color-2) rounded-(--size-box) outline-offset-2 focus:outline-2 outline-(--neutral-color)">
                     </div>
                 </div>
 

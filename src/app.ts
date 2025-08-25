@@ -27,6 +27,11 @@ const data: Product[] = [
     {id: 15, name: 'caleçon', price: 1500}
 ];
 
+let productsInCart: LineProduct[] = []
+const tvaInput = document.getElementById('tva') as HTMLInputElement
+const ttcTag = document.getElementById('ttc') as HTMLParagraphElement
+const totalProductTag = document.getElementById('total-product') as HTMLParagraphElement
+
 function load_product(product: Product, model: HTMLDivElement): HTMLDivElement{
     const copie = model.cloneNode(true) as HTMLDivElement
     copie.removeAttribute('hidden')
@@ -52,3 +57,67 @@ function load_product(product: Product, model: HTMLDivElement): HTMLDivElement{
         productCard.appendChild(producElement)
     });
 })(data)
+
+function AllCalculate(){
+    let totalProduct = 0
+    let ttc = 0
+    const tva = parseFloat(tvaInput.value)
+    productsInCart.forEach(p => {
+        totalProduct += p.line.price * p.quantity
+    })
+    ttc = totalProduct + (totalProduct * tva / 100)
+    totalProductTag.textContent = productsInCart.length.toString()
+    ttcTag.textContent = ttc.toString()
+}
+
+document.getElementById('tva')?.addEventListener('keyup', AllCalculate)
+
+function getIdProductFromElement(element: HTMLElement, options={deep: 1}): number {
+    let producListDiv = element
+    for (let i = 0; i < options.deep; i++) {
+        producListDiv = producListDiv.parentElement as HTMLDivElement
+    }
+    const productId = parseInt(producListDiv.getAttribute('id-product') || '0')
+    return productId
+}
+
+function handleChecked(e: Event) {
+    const input = e.target as HTMLInputElement
+    const parent = input.parentElement?.parentElement as HTMLDivElement
+    const quantityInput = parent.nextElementSibling?.querySelector('.input-quantity') as HTMLInputElement
+
+    const productId = getIdProductFromElement(input, {deep: 3})
+
+    if(input.checked){
+        quantityInput.disabled = false
+        quantityInput.value = '1'
+        productsInCart.push({line: data.find(p => p.id === productId) as Product, quantity: 1})
+        AllCalculate()
+    } else {
+        quantityInput.disabled = true
+        quantityInput.value = '0'
+        productsInCart = productsInCart.filter(p => p.line.id !== productId)
+        AllCalculate()
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const checkboxes = document.querySelectorAll<HTMLInputElement>('.input-choice')
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', handleChecked)
+    })
+})
+
+document.querySelectorAll<HTMLInputElement>('.input-quantity').forEach(input => {
+
+    input.addEventListener('keyup', (e) => {
+        const target = e.target as HTMLInputElement
+        const productId = getIdProductFromElement(target, {deep: 2})
+        const lineProduct = productsInCart.find(p => p.line.id === productId)
+
+        if(lineProduct){
+            lineProduct.quantity = parseInt(target.value || '0')
+            AllCalculate()
+        }
+    })
+})
